@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDMS - Classified Documents Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="loginPage" class="login-page">
+        <div class="login-bg">
+            <div class="login-bg-shape shape-1"></div>
+            <div class="login-bg-shape shape-2"></div>
+            <div class="login-bg-shape shape-3"></div>
+        </div>
+        <div class="login-controls">
+            <button id="loginLangToggle" class="login-control-btn" title="Toggle Language">
+                <span id="loginLangLabel">عربي</span>
+            </button>
+            <button id="loginThemeToggle" class="login-control-btn" title="Toggle Theme">
+                <svg id="loginSunIcon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg id="loginMoonIcon" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="login-logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <path d="M12 18v-6"/>
+                        <path d="M9 15l3-3 3 3"/>
+                    </svg>
+                </div>
+                <h1 class="login-title" data-i18n="appTitle">Classified Documents Management</h1>
+                <p class="login-subtitle" data-i18n="loginSubtitle">Sign in to access the system</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="login-field">
+                    <label for="loginUsername" data-i18n="username">Username</label>
+                    <div class="login-input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="loginUsername" required autocomplete="username" data-i18n-placeholder="usernamePlaceholder" placeholder="Enter your username">
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label for="loginPassword" data-i18n="password">Password</label>
+                    <div class="login-input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="loginPassword" required autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter your password">
+                    </div>
+                </div>
+                <div id="loginError" class="login-error hidden" data-i18n="loginError">Invalid username or password</div>
+                <button type="submit" class="login-btn" data-i18n="signIn">Sign In</button>
+            </form>
+            <div class="login-hint">
+                <p data-i18n="loginHint">Demo: user/user123, associate/assoc123, admin/admin123, superadmin/super123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="mainApp" class="main-app hidden">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <path d="M12 18v-6"/>
+                        <path d="M9 15l3-3 3 3"/>
+                    </svg>
+                    <span class="sidebar-brand" data-i18n="cdms">CDMS</span>
+                </div>
+                <button id="sidebarToggle" class="sidebar-toggle-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span data-i18n="dashboard">Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="documents">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <span data-i18n="documents">Documents</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+                    <div class="sidebar-user-details">
+                        <span class="sidebar-username" id="sidebarUsername">Admin</span>
+                        <span class="sidebar-role" id="sidebarRole">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobileSidebarToggle" class="mobile-sidebar-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h2 class="page-title" id="pageTitle" data-i18n="dashboard">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <button id="langToggle" class="header-btn" title="Toggle Language">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span id="langLabel">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="header-btn" title="Toggle Theme">
+                        <svg id="sunIcon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg id="moonIcon" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <button class="user-menu-btn" id="userMenuBtn">
+                            <div class="user-avatar" id="headerAvatar">A</div>
+                            <span class="user-name" id="headerUsername">Admin</span>
+                            <span class="user-role-badge" id="headerRoleBadge">Admin</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown hidden" id="userDropdown">
+                            <div class="dropdown-header">
+                                <div class="dropdown-avatar" id="dropdownAvatar">A</div>
+                                <div>
+                                    <div class="dropdown-name" id="dropdownName">Admin</div>
+                                    <div class="dropdown-role" id="dropdownRole">Administrator</div>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" id="logoutBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                <span data-i18n="logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+
+                <!-- ===== DASHBOARD SECTION ===== -->
+                <div id="sectionDashboard" class="page-section">
+                    <!-- Stats Bar -->
+                    <section class="stats-bar">
+                        <div class="stat-card stat-total">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="statTotal">0</div>
+                                <div class="stat-label" data-i18n="totalDocs">Total Documents</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-unclassified">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="statUnclassified">0</div>
+                                <div class="stat-label" data-i18n="unclassified">Unclassified</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-classified">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="statClassified">0</div>
+                                <div class="stat-label" data-i18n="classified">Classified</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-secret">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="statSecret">0</div>
+                                <div class="stat-label" data-i18n="secret">Secret</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-topsecret">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="statTopSecret">0</div>
+                                <div class="stat-label" data-i18n="topSecret">Top Secret</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Dashboard Cards Row -->
+                    <div class="dashboard-grid">
+                        <!-- User Info Card -->
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <h3 data-i18n="userInfo">User Info</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="dash-user-profile">
+                                    <div class="dash-avatar" id="dashAvatar">A</div>
+                                    <div class="dash-user-meta">
+                                        <div class="dash-user-name" id="dashUserName">Admin</div>
+                                        <div class="dash-user-role" id="dashUserRole">Administrator</div>
+                                    </div>
+                                </div>
+                                <div class="dash-info-row">
+                                    <span class="dash-info-label" data-i18n="clearanceLevel">Clearance Level</span>
+                                    <span class="dash-info-value" id="dashClearance">—</span>
+                                </div>
+                                <div class="dash-info-row">
+                                    <span class="dash-info-label" data-i18n="maxClassification">Max Classification</span>
+                                    <span id="dashMaxBadge"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Access Overview Card -->
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                <h3 data-i18n="accessOverview">Access Overview</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div id="dashAccessList" class="dash-access-list">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity Card -->
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <h3 data-i18n="recentDocuments">Recent Documents</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div id="dashRecentDocs" class="dash-recent-list">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== DOCUMENTS SECTION ===== -->
+                <div id="sectionDocuments" class="page-section hidden">
+                    <!-- Toolbar -->
+                    <section class="toolbar">
+                        <div class="toolbar-left">
+                            <button id="addDocBtn" class="btn btn-primary" data-i18n="addDocument">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Document
+                            </button>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                                <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search documents...">
+                            </div>
+                            <select id="filterClassification" class="select-filter">
+                                <option value="all" data-i18n="allClassifications">All Classifications</option>
+                                <option value="unclassified" data-i18n="unclassified">Unclassified</option>
+                                <option value="classified" data-i18n="classified">Classified</option>
+                                <option value="secret" data-i18n="secret">Secret</option>
+                                <option value="top-secret" data-i18n="topSecret">Top Secret</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <!-- Documents Table -->
+                    <section class="table-container">
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="docName">Document Name</th>
+                                    <th data-i18n="classification">Classification</th>
+                                    <th data-i18n="author">Author</th>
+                                    <th data-i18n="dateAdded">Date Added</th>
+                                    <th data-i18n="description">Description</th>
+                                    <th data-i18n="actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="docTableBody">
+                            </tbody>
+                        </table>
+                        <div id="emptyState" class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <p data-i18n="noDocuments">No documents found. Click "Add Document" to get started.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== SETTINGS SECTION ===== -->
+                <div id="sectionSettings" class="page-section hidden">
+                    <div class="settings-grid">
+                        <!-- Appearance Card -->
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                                </svg>
+                                <h3 data-i18n="appearance">Appearance</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="settings-row">
+                                    <div class="settings-row-info">
+                                        <div class="settings-row-label" data-i18n="theme">Theme</div>
+                                        <div class="settings-row-desc" data-i18n="themeDesc">Choose light or dark mode</div>
+                                    </div>
+                                    <div class="theme-switcher" id="settingsThemeSwitcher">
+                                        <button class="theme-option" data-theme="light" id="themeLightBtn">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                                <circle cx="12" cy="12" r="5"/>
+                                                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                                            </svg>
+                                            <span data-i18n="light">Light</span>
+                                        </button>
+                                        <button class="theme-option" data-theme="dark" id="themeDarkBtn">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                            </svg>
+                                            <span data-i18n="dark">Dark</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="settings-row">
+                                    <div class="settings-row-info">
+                                        <div class="settings-row-label" data-i18n="language">Language</div>
+                                        <div class="settings-row-desc" data-i18n="languageDesc">Select display language</div>
+                                    </div>
+                                    <div class="theme-switcher" id="settingsLangSwitcher">
+                                        <button class="theme-option" data-lang="en" id="langEnBtn">
+                                            <span>EN</span>
+                                            <span>English</span>
+                                        </button>
+                                        <button class="theme-option" data-lang="ar" id="langArBtn">
+                                            <span>ع</span>
+                                            <span>عربي</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Card -->
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <h3 data-i18n="account">Account</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="settings-account-profile">
+                                    <div class="dash-avatar" id="settingsAvatar">A</div>
+                                    <div class="dash-user-meta">
+                                        <div class="dash-user-name" id="settingsUserName">Admin</div>
+                                        <div class="dash-user-role" id="settingsUserRole">Administrator</div>
+                                    </div>
+                                </div>
+                                <div class="dash-info-row">
+                                    <span class="dash-info-label" data-i18n="username">Username</span>
+                                    <span class="dash-info-value" id="settingsUsername">admin</span>
+                                </div>
+                                <div class="dash-info-row">
+                                    <span class="dash-info-label" data-i18n="clearanceLevel">Clearance Level</span>
+                                    <span class="dash-info-value" id="settingsClearance">—</span>
+                                </div>
+                                <div class="dash-info-row">
+                                    <span class="dash-info-label" data-i18n="maxClassification">Max Classification</span>
+                                    <span id="settingsMaxBadge"></span>
+                                </div>
+                                <div style="padding-top: 16px;">
+                                    <button id="settingsLogoutBtn" class="btn btn-danger" style="width: 100%; justify-content: center;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                            <polyline points="16 17 21 12 16 7"/>
+                                            <line x1="21" y1="12" x2="9" y2="12"/>
+                                        </svg>
+                                        <span data-i18n="logout">Logout</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="docModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle" data-i18n="addNewDocument">Add New Document</h2>
+                <button id="modalClose" class="modal-close">&times;</button>
+            </div>
+            <form id="docForm" class="modal-body">
+                <div class="form-group">
+                    <label for="docName" data-i18n="docName">Document Name</label>
+                    <input type="text" id="docName" required>
+                </div>
+                <div class="form-group">
+                    <label for="docClassification" data-i18n="classification">Classification</label>
+                    <select id="docClassification" required>
+                        <option value="unclassified" data-i18n="unclassified">Unclassified</option>
+                        <option value="classified" data-i18n="classified">Classified</option>
+                        <option value="secret" data-i18n="secret">Secret</option>
+                        <option value="top-secret" data-i18n="topSecret">Top Secret</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="docAuthor" data-i18n="author">Author</label>
+                    <input type="text" id="docAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="docDescription" data-i18n="description">Description</label>
+                    <textarea id="docDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="docFile" data-i18n="attachFile">Attach File</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p data-i18n="dragDrop">Drag & drop or click to upload</p>
+                        <input type="file" id="docFile" class="file-input">
+                        <span id="fileName" class="file-name"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div id="viewModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-i18n="documentDetails">Document Details</h2>
+                <button id="viewModalClose" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body view-body" id="viewBody">
+            </div>
+            <div class="modal-footer">
+                <button id="viewCloseBtn" class="btn btn-secondary" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal modal-small">
+            <div class="modal-header modal-header-danger">
+                <h2 data-i18n="confirmDelete">Confirm Delete</h2>
+                <button id="deleteModalClose" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p data-i18n="deleteConfirmMsg">Are you sure you want to delete this document? This action cannot be undone.</p>
+                <p id="deleteDocName" class="delete-doc-name"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="deleteCancelBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+                <button id="deleteConfirmBtn" class="btn btn-danger" data-i18n="delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
